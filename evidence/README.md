@@ -1,5 +1,12 @@
 # Sanitized Public Evidence
 
+## December 2026 — SSMM Version 2
+
+[V2 evidence supplement](ssmm-v2/README.md): study scopes, frozen derived
+results, verification utility, plotting data and limitations.
+
+## July 2026 — Version 1 (preserved)
+
 `public_results.csv` contains normalized, aggregate results used by the public
 archive. It excludes raw timing samples, private paths, host identifiers,
 credentials, exact operational configuration, and application source code.

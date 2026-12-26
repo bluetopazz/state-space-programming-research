@@ -1,7 +1,32 @@
-# SSPM: State-Aware Computing
+# State-Space Mathematical Methodology (SSMM)
 
-**A public research archive for exact modeled reuse, compact counterfactuals,
-and explicit locality boundaries.**
+**A public research archive for task-relative state, constructive mathematical
+realization, and conditional state-aware execution.**
+
+## Version 2 — The State a Question Needs (December 2026)
+
+State-Space Mathematical Methodology (SSMM) asks what a demanded result needs
+to retain, under specified interventions, horizons, precision, and resource
+obligations. It uses information-gap bounds, exact fiber conditions, and changes
+of representation to search for realizations. State-aware execution is one
+part of that broader practice, not an independent guarantee of speed.
+
+- [Read the three-page V2 preprint](papers/state-space-mathematical-methodology-v2.pdf)
+- [LaTeX source](papers/state-space-mathematical-methodology-v2.tex)
+- [Download the V2 source package](papers/ssmm-v2-source.zip)
+- [V2 public evidence supplement: methods, controls, aggregates and negative results](evidence/ssmm-v2/README.md)
+- [Download the V2 evidence package](evidence/ssmm-v2/ssmm-v2-evidence.zip)
+- [Four-panel empirical evidence](figures/ssmm-v2-evidence.pdf)
+
+The December release integrates established mathematical tools and reports
+bounded simulations, CPU experiments, and a single mixed-signal decode result.
+It is a preprint, not independent peer review or a universal reduction theorem.
+The original July paper and all of its evidence remain intact as Version 1.
+
+## Version 1 — State-Aware Computing (July 2026)
+
+The original archive documents exact modeled reuse, compact counterfactuals,
+and explicit locality boundaries.
 
 State-Space Programming Methodology (SSPM) is a restricted state-transition
 runtime. It keeps one declared system state resident, applies a local edit,
@@ -26,10 +51,10 @@ baseline reuse are equal to full replay on demanded outputs under the declared
 semantic premises. The result applies to deterministic nonlinear nodes as well
 as affine ones; it does not require global linearity.
 
-## Read first
+## Version 1 papers and methods
 
-- [Short paper: State-Aware Computing](papers/state-aware-computing.pdf)
-- [Paper source](papers/STATE_AWARE_COMPUTING.md)
+- [V1 short paper: State-Aware Computing (original PDF)](papers/state-aware-computing.pdf)
+- [V1 paper source (original)](papers/STATE_AWARE_COMPUTING.md)
 - [Formal semantics and conditional exactness proof](papers/formal-semantics-and-conditional-exactness.pdf)
 - [Formal proof source](papers/FORMAL_SEMANTICS_AND_CONDITIONAL_EXACTNESS.md)
 - [Canonical claim and conditional exactness boundary](CLAIM.md)
@@ -39,7 +64,7 @@ as affine ones; it does not require global linearity.
 - [Sanitized aggregate evidence](evidence/public_results.csv)
 - Executable research workbench: private implementation source of record
 
-## Evidence in one view
+## Version 1 evidence in one view
 
 - Exact reuse held under the declared state and dependency semantics in the
   tested traffic, queue, thermal, and workflow families.
@@ -73,9 +98,10 @@ or security result.
 
 ## Archive boundary
 
-This repository is a code-free research surface. It contains writing, figures,
-and sanitized aggregates, but no research implementation, raw timing logs,
-private paths, host identifiers, credentials, or operational infrastructure.
+This repository is a curated research surface. It contains writing, figures,
+sanitized aggregates, and small paper/figure build utilities, but no underlying
+research implementation, raw timing logs, private paths, host identifiers,
+credentials, or operational infrastructure.
 The executable workbench remains private and is the source of record for tests,
 manifests, checksums, raw evidence, failed gates, and implementation history.
 This archive publishes the claim boundary, papers, figures, and sanitized
@@ -84,10 +110,10 @@ public code.
 
 ## Status
 
-Public research archive, version 3.1, July 2026. Results are local to the
-declared CPU environments and workload boundaries. Differential Dataflow,
-isolated reproduction, CUDA/Triton, dense V13 coverage, and cold-compilation
-gates remain failed, deferred, or incomplete as documented.
+Public release: SSMM Version 2, December 2026. The July 2026 Version 1 archive
+(archive version 3.1) remains unchanged. Its Differential Dataflow, isolated
+reproduction, CUDA/Triton, dense V13 coverage, and cold-compilation gates
+remain failed, deferred, or incomplete as documented.
 
 ## License
 

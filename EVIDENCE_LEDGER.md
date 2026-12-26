@@ -1,5 +1,10 @@
 # Evidence Ledger
 
+This ledger records the original July 2026 State-Aware Computing archive
+(Version 1). The December 2026 SSMM Version 2 has its own
+[public evidence supplement](evidence/ssmm-v2/README.md), with frozen aggregate
+values, figure reconstruction, explicit controls and scope limitations.
+
 | Public statement | Source artifact | Validation | Disposition and boundary |
 | --- | --- | --- | --- |
 | Incremental execution matches full replay under declared dependencies | Workbench tests; V5-V13 validators | Differential tests and exactness gates pass | Supported only under the conditional runtime contract |

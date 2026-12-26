@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "release": "SSMM version 2, December 2026",
+  "description": "Sanitized derived values from frozen experiment records; no raw operational records or private research implementation.",
+  "figures": {
+    "vlasov": {
+      "kind": "linearized simulation and linear-program gap",
+      "output": "terminal imaginary electric-field quadrature in a single phase-rotated real sector",
+      "mode_k_lambda_D": 0.5,
+      "hermite_truncation": 2048,
+      "full_gap_fraction_initial_field": 0.05,
+      "observation_box_delta": 1e-09,
+      "horizon_omega_p": [
+        2,
+        5,
+        10,
+        20
+      ],
+      "moment_prefix_by_decay_exponent": {
+        "1": [
+          5,
+          12,
+          31,
+          82
+        ],
+        "2": [
+          4,
+          4,
+          2,
+          1
+        ]
+      },
+      "interpretation": "minimum tested present-moment prefix, not a minimum arbitrary representation or through-horizon closure"
+    },
+    "gray_scott": {
+      "kind": "public simulated trajectories with synthetic observation noise",
+      "trajectories": 30,
+      "origins": 2220,
+      "horizon_stored_frames": 8,
+      "noise_percent": [
+        0.0,
+        0.1,
+        1.0,
+        3.0
+      ],
+      "mean_species_raw_MSE_ratio_by_polynomial_degree": {
+        "0": [
+          0.5346433192416409,
+          0.5346607030317112,
+          0.5861038182096918,
+          1.0309358899281338
+        ],
+        "1": [
+          0.095557270359803,
+          0.15407901301808352,
+          5.97353009667556,
+          53.01451174752675
+        ],
+        "2": [
+          0.03990072098202489,
+          3.187831331712106,
+          314.94554038910826,
+          2834.2657101308637
+        ],
+        "3": [
+          0.06865354835916326,
+          106.63161718576276,
+          10655.747180591668,
+          95900.76350580674
+        ]
+      },
+      "clean_degree2_species_MSE_ratios": [
+        0.02093309627927129,
+        0.05886834568477849
+      ],
+      "invalid_extrapolations_included": true
+    },
+    "thermal_locality": {
+      "kind": "measured local CPU latency ratios for deterministic thermal-grid benchmark",
+      "affected_fraction": "realized mean affected fraction; post hoc",
+      "denominator": "end-to-end compact median latency; numerator is full replay median latency",
+      "records": [
+        {
+          "closure_fraction": 0.017537434895833332,
+          "full_over_compact": 6.080596111059913,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.10133192274305555,
+          "full_over_compact": 1.9061611570247932,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.10038248697916667,
+          "full_over_compact": 1.9434398362743164,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.5555148654513888,
+          "full_over_compact": 0.4091293098197284,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.017506917317708332,
+          "full_over_compact": 12.218403973509936,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.0992465549045139,
+          "full_over_compact": 2.3237110467019426,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.5570966932508681,
+          "full_over_compact": 0.42355322649836075,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.05064808238636364,
+          "full_over_compact": 3.260329621380847,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.25926254734848486,
+          "full_over_compact": 0.7954077027248514,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.2539617365056818,
+          "full_over_compact": 0.8216968144408985,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.8549434777462122,
+          "full_over_compact": 0.27512295283040133,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.049374204693418564,
+          "full_over_compact": 4.3959991756316725,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.05002709591027462,
+          "full_over_compact": 4.315759972898748,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.013095431857638888,
+          "full_over_compact": 7.135659788047363,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.5547044542100694,
+          "full_over_compact": 0.3918766870510085,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.013079325358072916,
+          "full_over_compact": 15.184017793949932,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.2323016542376894,
+          "full_over_compact": 0.8655534901608872,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.03717098814068419,
+          "full_over_compact": 5.59082670231775,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.8487696792140151,
+          "full_over_compact": 0.27578276803182084,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.009812143113878038,
+          "full_over_compact": 18.22654496483615,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.08539538913302952,
+          "full_over_compact": 2.546597245273186,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.2222884207060843,
+          "full_over_compact": 0.851739932683285,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.028027910174745502,
+          "full_over_compact": 6.5969039768421185,
+          "materialization": "winner_only"
+        },
+        {
+          "closure_fraction": 0.8481513225671017,
+          "full_over_compact": 0.29034996193136914,
+          "materialization": "score_only"
+        },
+        {
+          "closure_fraction": 0.8485820076682351,
+          "full_over_compact": 0.28989308789091334,
+          "materialization": "winner_only"
+        }
+      ],
+      "sparse_threshold": 0.25,
+      "sparse_rows": 16,
+      "sparse_compact_wins": 14,
+      "above_threshold_rows": 9,
+      "above_threshold_compact_wins": 0
+    },
+    "curtailment": {
+      "kind": "sealed coupled-model simulation; no site measurements",
+      "instances": 48,
+      "events_per_instance_per_arm": 3000,
+      "arms": [
+        {
+          "label": "Coarse",
+          "certified_method": true,
+          "mean_MW": 7.321188536915435,
+          "mean_CPU_seconds": 0.4137884583333382,
+          "grid_violations": 0,
+          "thermal_violations": 0,
+          "instances_with_grid_violations": 0,
+          "n_events": 144000
+        },
+        {
+          "label": "Saturation",
+          "certified_method": true,
+          "mean_MW": 8.507810110556123,
+          "mean_CPU_seconds": 0.00023235416666989028,
+          "grid_violations": 0,
+          "thermal_violations": 0,
+          "instances_with_grid_violations": 0,
+          "n_events": 144000
+        },
+        {
+          "label": "Dev. fixed",
+          "certified_method": true,
+          "mean_MW": 10.07565686245676,
+          "mean_CPU_seconds": 2.338910458333234,
+          "grid_violations": 0,
+          "thermal_violations": 0,
+          "instances_with_grid_violations": 0,
+          "n_events": 144000
+        },
+        {
+          "label": "Refinement",
+          "certified_method": true,
+          "mean_MW": 10.581438519815581,
+          "mean_CPU_seconds": 3.4728834791667573,
+          "grid_violations": 0,
+          "thermal_violations": 0,
+          "instances_with_grid_violations": 0,
+          "n_events": 144000
+        },
+        {
+          "label": "Full state",
+          "certified_method": true,
+          "mean_MW": 10.59971105965818,
+          "mean_CPU_seconds": 4.337385541666562,
+          "grid_violations": 0,
+          "thermal_violations": 0,
+          "instances_with_grid_violations": 0,
+          "n_events": 144000
+        },
+        {
+          "label": "Scenario MPC",
+          "certified_method": false,
+          "mean_MW": 11.105464707404867,
+          "mean_CPU_seconds": 6.07881883333341,
+          "grid_violations": 46386,
+          "thermal_violations": 0,
+          "instances_with_grid_violations": 27,
+          "n_events": 144000
+        }
+      ],
+      "chart_excludes_uncertified_arm": true,
+      "development_comparator": {
+        "selection": "fixed set chosen on development data under <=1.1 times refinement CPU budget; sealed runtime differs",
+        "refinement_advantage_MW": 0.5057816573588196,
+        "untied_instances": 25,
+        "refinement_wins_untied": 25
+      },
+      "posthoc_fixed_sweep_best": {
+        "mean_MW": 10.580381539453846,
+        "estimated_CPU_seconds": 4.11147895052084,
+        "grid_violations": 0,
+        "thermal_violations": 0
+      },
+      "no_lease_fixed_set_failures": [
+        {
+          "thermal_violations": 1,
+          "affected_event_population": 3000,
+          "peak_supply_temperature_C": 32.78286371127488
+        },
+        {
+          "thermal_violations": 1,
+          "affected_event_population": 3000,
+          "peak_supply_temperature_C": 32.78286371127488
+        }
+      ],
+      "refinement_max_supply_temperature_C": 30.93135290652215,
+      "thermal_limit_C": 32,
+      "uncertified_MPC_scenarios_per_candidate": 100
+    }
+  },
+  "supporting_results": {
+    "shared_decisions": {
+      "kind": "synthetic shared-latent affine/multiaffine ranking cases",
+      "all_cases": 1600,
+      "exact_robust_winners": 693,
+      "methods": [
+        "separate scores",
+        "independent feature box",
+        "shared factors",
+        "exact joint oracle"
+      ],
+      "certified": [
+        34,
+        182,
+        626,
+        693
+      ],
+      "false_winners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "numerics": {
+      "kind": "local software checks and isolated paired timings",
+      "operation_families": 20,
+      "scoped_confirmations": 2000,
+      "repeated_deterministic_fixtures_present": true,
+      "transport_instance": {
+        "row_marginals": [
+          0.2,
+          0.8
+        ],
+        "column_marginals": [
+          0.7,
+          0.3
+        ],
+        "cost_matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "timed_repeats_per_route": 30,
+        "comparison": "internal specialized method versus archived in-house log-Sinkhorn"
+      },
+      "timing_summary": [
+        {
+          "epsilon": 0.1,
+          "trials_per_route": 30,
+          "generic_pass": 30,
+          "reduced_pass": 30,
+          "median_paired_old_over_new_time_valid": 0.7777008972416222
+        },
+        {
+          "epsilon": 0.01,
+          "trials_per_route": 30,
+          "generic_pass": 30,
+          "reduced_pass": 30,
+          "median_paired_old_over_new_time_valid": 2.179597133707635
+        },
+        {
+          "epsilon": 0.0001,
+          "trials_per_route": 30,
+          "generic_pass": 0,
+          "reduced_pass": 30,
+          "median_paired_old_over_new_time_valid": null
+        }
+      ]
+    },
+    "analog_decode": {
+      "kind": "measured mixed-signal board and host; one high-margin language-model position",
+      "reference_top1_match": true,
+      "blocks_in_band": 32,
+      "blocks_total": 32,
+      "recurrences_in_band": 21,
+      "recurrences_total": 21,
+      "board_time_hours": 3.32,
+      "host_operations_present": true,
+      "frozen_per_operation_gate_pass": false,
+      "measured_bias_percent": 0.47,
+      "allowed_bias_percent": 0.15
+    },
+    "state_map_campaign": {
+      "kind": "desk and simulation; heterogeneous prediction gates",
+      "maps": 38,
+      "runs_scored": 6,
+      "predictions": 35,
+      "full_pass": 12,
+      "partial": 11,
+      "fail": 12,
+      "full_pass_in_one_run": 8
+    },
+    "cross_physics": {
+      "kind": "public recorded simulations, held-trajectory model comparisons",
+      "distinct_trajectory_IDs": 170,
+      "windows": 200,
+      "held_task_rows": [
+        {
+          "label": "Rayleigh-B\u00e9nard",
+          "trajectories": 20,
+          "windows": 20,
+          "h": 1,
+          "train_val_test": {
+            "train": 12,
+            "val": 4,
+            "test": 4
+          },
+          "present_nmse": 1.1312430978366634,
+          "history_nmse": 0.8615846806394051,
+          "rich_nmse": 1.0247335945552278,
+          "history_gain_pct": 23.837353590306144,
+          "rich_gain_pct": 9.4152621558637
+        },
+        {
+          "label": "Gray\u2013Scott",
+          "trajectories": 30,
+          "windows": 60,
+          "h": 1,
+          "train_val_test": {
+            "train": 18,
+            "val": 6,
+            "test": 6
+          },
+          "present_nmse": 0.05524324405493234,
+          "history_nmse": 0.06612750542239638,
+          "rich_nmse": 0.0025687425135810294,
+          "history_gain_pct": -19.70242977881791,
+          "rich_gain_pct": 95.35012369833541
+        },
+        {
+          "label": "Viscoelastic v2",
+          "trajectories": 15,
+          "windows": 15,
+          "h": 1,
+          "train_val_test": {
+            "train": 6,
+            "val": 3,
+            "test": 6
+          },
+          "present_nmse": 0.34943728653568956,
+          "history_nmse": 0.2695822994928091,
+          "rich_nmse": 0.2953044513728566,
+          "history_gain_pct": 22.85245167582439,
+          "rich_gain_pct": 15.491430722663925
+        },
+        {
+          "label": "Acoustic scattering",
+          "trajectories": 24,
+          "windows": 24,
+          "h": 1,
+          "train_val_test": {
+            "train": 18,
+            "val": 3,
+            "test": 3
+          },
+          "present_nmse": 0.097824251386828,
+          "history_nmse": 0.1024617052888392,
+          "rich_nmse": 0.045151895234796374,
+          "history_gain_pct": -4.740597383846312,
+          "rich_gain_pct": 53.843863260193515
+        },
+        {
+          "label": "DYNASTY (H=0)",
+          "trajectories": 60,
+          "windows": 60,
+          "h": 0,
+          "train_val_test": {
+            "train": 36,
+            "val": 12,
+            "test": 12
+          },
+          "present_nmse": 0.046862173134466674,
+          "history_nmse": 0.026626461258236752,
+          "rich_nmse": 0.004931799385529993,
+          "history_gain_pct": 43.18133480102474,
+          "rich_gain_pct": 89.47594817812087
+        },
+        {
+          "label": "MSFR thermal POD (H=0)",
+          "trajectories": 21,
+          "windows": 21,
+          "h": 0,
+          "train_val_test": {
+            "train": 13,
+            "val": 4,
+            "test": 4
+          },
+          "present_nmse": 0.2675882490138661,
+          "history_nmse": 0.2332497523478688,
+          "rich_nmse": 0.012427209679164405,
+          "history_gain_pct": 12.832587676231588,
+          "rich_gain_pct": 95.35584625821127
+        }
+      ],
+      "rayleigh_benard_history_gain_pct_at_h8": -13.7,
+      "same_input_replay": {
+        "Well_families": 4,
+        "benchmark_cells": 220,
+        "numeric_values_compared": 30465,
+        "selection_labels_compared": 660,
+        "out_of_tolerance": 0,
+        "label_mismatches": 0,
+        "rtol": 1e-07,
+        "atol": 1e-09
+      }
+    }
+  },
+  "source_fingerprints_sha256": {
+    "vlasov": "5bae248e79b58bfd3f06f012bbdedde705540f50d6cf02a215e08920f220e96a",
+    "gray": "36ccb586654bbbc2292a18016a9fb175a6b3c28477d6af7e2c40561d9ca97232",
+    "ranking": "ea1f8fec045f5e02339fbc7a13dc359d7c4525a2dbdead80999447d40cf8ff8b",
+    "transport": "13dd158544b37d36aa73d5435ee7689e5fa4f884bff32ab4c370809854591f4c",
+    "v12": "e697dde149f4a2266fc34d81228dc4435902d9f2d36b3ad2f091d321659d9916",
+    "curtailment-sealed-result-01": "c61cf7d2fe62fcb065db36dcc7dff2f5a417aed438de419036e0316a0178d132",
+    "curtailment-sealed-result-02": "7fc5dbab79d0750f51aeeff808d29e5ec84a3be106f3e6660e412c42830c1049",
+    "curtailment-sealed-result-03": "ba55997f16b84e11beb4633273f1315aae89c09995440a5482976c1290891f98",
+    "curtailment-sealed-result-04": "6be69828ca9acf29a2806abdceea74a2f14ede67621c221065d2a53cbcaabab5",
+    "curtailment-sealed-result-05": "6cd6d82f5aa06980acecdfda9ed854220334c767fe98fa792c3507160c3b3662",
+    "curtailment-sealed-result-06": "0ec244b6e5634bed65b2298e618c023c98ec987164a0f31ecf4f68b4fac95d57",
+    "curtailment-sealed-result-07": "fbf03e13292ad179eb4d68c8fa769834887f01821611af5f5f116f6e87d54073",
+    "curtailment-sealed-result-08": "a87dd206b0e4c35c97d8600ab772bff7426750affd21ac01ccf5b88945f0f51d",
+    "curtailment-sealed-result-09": "301d05f0983a320a2d41b95a6a723daa8dd5b592386790e0dab872878149f528",
+    "curtailment-sealed-result-10": "ef6c520e27554bfd1421dd02baba3068f5a335482de0626c462e15da40453d8c",
+    "curtailment-sealed-result-11": "8f6283392ba3540de51342440ce61bb27dd2a1b52054623f0e450573b47d54b7",
+    "curtailment-sealed-result-12": "98f98a1da902953b6e15c6ce6f2d4baf61324eefe540aa87854c20efcd1bb15d",
+    "curtailment-sealed-result-13": "bd9f211faf9e1f2ccb1aa9f7dcf4a1f25936b25011ad89dac1a91e0900b66c63",
+    "curtailment-sealed-result-14": "7ac462496f7a25a50458cf633ae9ad391a000d3dbeeea27cc510f419f2a16f30",
+    "curtailment-sealed-result-15": "aeb7c95fbb2e5de819244bc4bf13ab4b9d2ccf3d7ff9a7f5273f0f18ce4617e3",
+    "curtailment-sealed-result-16": "6c3168c898ea8bb1f23996f018e66116d2d98ab9159241f11be0f1680df02608",
+    "curtailment-sealed-result-17": "0b263eb4d4ae4b072c464c8012ba1e7341eece18e8c01cde844a8fb589fdffc7",
+    "curtailment-sealed-result-18": "2161d03a1c8fc16aeca90a3e481842f199f944389c123737f180aa9f15679636",
+    "curtailment-sealed-result-19": "e356983d0e6d0b139a0371bd8d15a9fe47222918df165721f6a513f9f3cab140",
+    "curtailment-sealed-result-20": "55c3824b67cf5c4805fbdfe57e21e12be65c28cfb9abfef067b87d3bd48848ce",
+    "curtailment-sealed-result-21": "908854760afa4b936d5a296e0da9d87e3ef504178463da71a51c97fad0e6b01c",
+    "curtailment-sealed-result-22": "92077cd846d61686c94468f4b537f397d519224ee1ef08e9d1daa67597fa1bc9",
+    "curtailment-sealed-result-23": "7aca43ac04818d6754e60a721ac8eea3e83454df6754922e8852781bbb30a61a",
+    "curtailment-sealed-result-24": "fd2765128af19066f70e9e47c225148c7f72b09dcf790f1a498494554674a2dd",
+    "curtailment-sealed-result-25": "2616d90b915a628ddf44aa778e781103b78527ce649d6680e8ee08642e322262",
+    "curtailment-sealed-result-26": "a0bb8001d3bc89e34ed14f35bbe76cd7711f8bf2a74a8037a4bcc082e29772be",
+    "curtailment-sealed-result-27": "961e2ded9b1b0ddbe172327a51fae685760a5239c8d79c8e7310815b96e12fd9",
+    "curtailment-sealed-result-28": "7b27cc9ef213c84682f59deec71f71e3c79e58c5e72f5a5fc986f5a41f809930",
+    "curtailment-sealed-result-29": "ba7cdaf646b1b95de07c60b3b9f98ae6229f0ef20ac1833cd4d95d1bda18a2f2",
+    "curtailment-sealed-result-30": "bf8ffb2d228b35490084bbe110792be3e0b484d77f966722be312dad2b8e80c3",
+    "curtailment-sealed-result-31": "a8fb1401bb063277a1da8e243a93dfacae2393f975c1c539d63573d1f8feb251",
+    "curtailment-sealed-result-32": "c1218b59a4f3d8d7d60f10ece9319ef8b2d1270dfcab683316dcd99967db0b7e",
+    "curtailment-sealed-result-33": "11f2e449662b18b2725c535999a2fdfaad87248804727e979bc6c395493bf02f",
+    "curtailment-sealed-result-34": "2bf535d699a47ab6bcbf2f0686919ac323817f5062fe3057ebec745d69c41a3b",
+    "curtailment-sealed-result-35": "28cd40b588a82f268ed5dc056a0b08767304b9669e1d7eee14ce615bfc57f13b",
+    "curtailment-sealed-result-36": "3d2b778ea61cda6758df16cdd2f2dd7bc9f9e516a9266ce0b4d98af11d7e601a",
+    "curtailment-sealed-result-37": "b0ab3ac463bd3cd2f3b2ca75935978e169abc58ad836160c7c646047a60b3943",
+    "curtailment-sealed-result-38": "9067afc6da0364528a8e3657abd7cf9ca3666eede13979f7a704b86837d9b4dd",
+    "curtailment-sealed-result-39": "23dbd9296833574365467a107f7f033feff7f27859ce9e0675e4d9b829ec8dfe",
+    "curtailment-sealed-result-40": "e1a504d067cd4478e66fba37cb6bfab1b202819fc9d94ba2f5613943770376f8",
+    "curtailment-sealed-result-41": "beb625e614da7352bda79076a0db35ecac01ecdaa920974f0afe9205b97a459b",
+    "curtailment-sealed-result-42": "e07790c980152698c1e5d153c745b61664a6df97d084073de6bbc367700de4f6",
+    "curtailment-sealed-result-43": "f38b2317b0a8a0961f8ed52764ffc8587b03adc5c83535d4943655d3f9b1b92e",
+    "curtailment-sealed-result-44": "c3175ae1a4d1b2954a36a2c9ce478793f11708b0fe60645aeea985fd5bfe773b",
+    "curtailment-sealed-result-45": "e5f301aeb6c4d3d9b5ed9f0400a2d7803f20d55909a908c9ecb7e5eeecedc3ea",
+    "curtailment-sealed-result-46": "d72f40cf4cc578541ac11568c1e6d467163d7ce980be70a2c1abf03a86a11daa",
+    "curtailment-sealed-result-47": "31dab4a329d8bdaab7240dba4c43672291b4c83134a7911404fb8e6e685b6739",
+    "curtailment-sealed-result-48": "17e8c1285886138ff11abe6e1fa47cd695a8ebbef51512ed9f1977194df56146",
+    "six-source-summary": "43203faeaff3687ec07141b00013f806a27bfd1c28a0c68e78bf9839d982efe9",
+    "cross-physics-frozen-report": "8516d85223ee384b3159b8865e6fd6fab4e1adc2599450a180d5cc579a027b77",
+    "same-input-replay-receipt": "ee2d5518a4faa83bb615f561b45529991b748ded819ef4428f6576ad6a00a1f7",
+    "map-campaign-aggregate-report": "3c61c51b01aa68a5d516f545287e10e21c8130daa8e77a6bba65ded89efaf1e5",
+    "curtailment-frozen-report": "4929e3ccafafd144336921ba3959a1aa1a9cd9e819fe0aad563df5f4e4a296b3",
+    "numerics-frozen-report": "6e7a3717522686186e348582c13449f296dbb827703442f1e68637f75d880af7",
+    "v12-frozen-report": "b83b38cd97039af9720621a3bd12d45c23614ae3453bd60bbca988382f5baa65",
+    "board-single-position-report": "3b7ce7a4a78ae2f9eedc604cec61782ed354f82e54282b7b0d343bf62edd4bc3"
+  }
+}

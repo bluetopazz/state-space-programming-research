@@ -1,0 +1,152 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,top=.81in,bottom=.81in,left=.86in,right=.86in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,graphicx,titlesec,caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={State-Space Mathematical Methodology: The State a Question Needs},pdfauthor={Ronnie Mack}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\setlength{\emergencystretch}{1em}
+\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{4pt plus 1pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries State-Space Mathematical Methodology\par}
+\vspace{3pt}
+{\large The State a Question Needs\par}
+\vspace{7pt}
+{\normalsize Ronnie Mack\par}
+{\small December 2026 \quad (Version 2, preprint)\par}
+\end{center}
+\begin{abstract}
+Every state is a choice about what a changing system is allowed to forget.
+A useful realization preserves what a question requires under specified interventions, horizons, and precision.
+State-Space Mathematical Methodology (SSMM) treats formulation as the search for such realizations, guided by collisions, information bounds, and changes of representation.
+Simulations, local CPU experiments, and a single mixed-signal decode position expose both its possibilities and its limits.
+\end{abstract}
+
+\section{State, space, and transformation}
+A candidate state $x_t=\phi(h_t)\in\mathcal X$ describes the history $h_t$ of a system through step $t$. Its coordinates may be quantities, modes, or records, with $\mathcal X\subseteq\prod_i\mathcal X_i$; more generally it may be a field, graph, or distribution. Steps can denote time, instructions, or iterations. Such a description is \emph{closed} for a deterministic boundary if the next state depends on the past only through it and the specified inputs:
+\begin{equation}
+  x_{t+1}=\phi(h_{t+1})=F(x_t,u_t,\nu_t;\theta),
+  \qquad y_t=Y(x_t),\quad x_0\in\A .
+  \label{eq:transition}
+\end{equation}
+Here $\A\subseteq\mathcal X$ is the admitted domain, $u_t$ is control, $\nu_t$ is external forcing, $\theta$ is model parameters, and $Y$ is the observation. A pendulum's angle alone is not closed; angle and angular velocity can be. The linear state equation is one special case. No finite-dimensional, observable, or economical state is guaranteed. Add memory or parameters, retain the full history, or model uncertainty where needed.
+
+\section{The question determines sufficiency}
+Specify $Q=(\mathcal I,\mathcal L_Q,Y,H,d,\eps,\mathcal B)$: intervention alphabet, queried words, demanded output, horizon, response metric, tolerance, and validity/resource obligations. For deterministic analysis each intervention fixes all inputs, including the forcing and parameters. Assume $F_u(\A)\subseteq\A$, or encode inadmissibility as an observable absorbing refusal state. For $\mathcal L_Q\subseteq\mathcal I^{\le H}$ define
+\begin{equation}
+  \sigma_Q(x)=\big(Y(F_\omega x)\big)_{\omega\in\mathcal L_Q},
+  \qquad F_{(u_1,\ldots,u_m)}=F_{u_m}\circ\cdots\circ F_{u_1}.
+  \label{eq:signature}
+\end{equation}
+The empty word reads the present. For a state encoding $E:\A\to Z$, exact task sufficiency means $E(x)=E(x')\Rightarrow\sigma_Q(x)=\sigma_Q(x')$. One unequal-answer collision on a fiber disproves that encoding's exact sufficiency. For unknown forcing, use admissible sets or compare conditional output laws under a declared distance.
+
+A rolling realization $z=E(x)$ needs its own evolution and readout:
+\begin{equation}
+  E\circ F_u=G_u\circ E,\qquad D\circ E=Y .
+  \label{eq:realization}
+\end{equation}
+These maps exist on the encoded image exactly when $E(F_u x)$ and $Y(x)$ are constant on every fiber: necessity follows by substitution, sufficiency by defining their values there. For invertible $E$, $G_u=E\circ F_u\circ E^{-1}$. But $E(x_1,x_2)=x_1+x_2$ merges $(1,0)$ and $(0,1)$; $F(x)=(x_1,2x_2)$ gives distinct next sums, while $F(x)=2x$ admits $G(z)=2z$. In the full-prefix case $\mathcal L_Q=\mathcal I^{\le H}$, equal signatures descend to horizon $H-1$ after an intervention, not necessarily to $H$. Terminal prediction is weaker than recurrent closure. This is the classical exact-lumping and realization condition \cite{observability,lumping}.
+
+\noindent\textbf{Exact reuse (version one).} In a deterministic, time-expanded acyclic dependency graph with sufficient state, unchanged semantics and inputs outside the edit, and complete dependencies, recompute all nodes reached by the edit ($C$); reuse the others. Topological induction gives full-replay equality, including complete output reconstruction \cite{v1,acar}. At equal output and error, reuse must cost less than the best alternative:
+\begin{equation}
+  T_{\rm base}/N+T_{\rm tracking}+\sum_{v\in C}T_v+T_{\rm sync}+T_{\rm materialize}<T_{\rm alt},
+  \label{eq:reuse}
+\end{equation}
+where $N$ queries share the baseline. Full replay is one alternative; representation alone is not acceleration. In governed tasks, permissions and revisions belong to the state; validate at the actual effect.
+
+\newpage
+\section{The width of what remains unknown}
+For a record $r$, let $\A_r$ be its nonempty compatible set. Define the gap and worst-case error:
+\begin{gather}
+  \Gamma_Q=\sup_r\diam_d\big(\sigma_Q(\A_r)\big),\qquad
+  e_Q(g)=\sup_{r,\,x\in\A_r}d\big(\sigma_Q(x),g(r)\big),\nonumber\\
+  \boxed{\tfrac12\Gamma_Q\le\inf_g e_Q(g)\le e_Q(g_0).}\label{eq:gap}
+\end{gather}
+A witness pair proves the lower bound by triangle inequality, a proved readout the upper. For bounded scalar output the unrestricted midpoint attains half-width \cite{recovery}. Exact sufficiency for $r=E(x)$ is $\Gamma_Q=0$. If $\Gamma_Q/2>\eps$, uniform tolerance is impossible; if $e_Q(g_0)\le\eps$, certify. Otherwise refine or refuse with per-record bounds. Fit quality is not a bound.
+
+For scalar $T$ with absolute error, record $r=Mx+e$, and the full error box $\|e\|_\infty\le\delta$ at each $x$, the gap $\Gamma_\delta$ of (5) compares pairs with $\|M(x-x')\|_\infty\le2\delta$. Twice the minimax error of an affine readout of fixed slope $c$ and optimal intercept is
+\begin{equation}
+  W_\delta(c)=\osc_{x\in\A}\big[T(x)-c^\top Mx\big]+2\delta\|c\|_1,
+  \qquad \Gamma_\delta\le\inf_c W_\delta(c).
+  \label{eq:width}
+\end{equation}
+Missing structure trades against amplification. For affine scores $s_a=s_a^0+c_a^\top(x-\bar x)$ on a verified shared state $x=\bar x+B\xi$, $\|\xi\|_\infty\le1$, let $m_{ab}^0=s_a^0-s_b^0$:
+\begin{equation}
+  \inf_\xi\big[m_{ab}^0+(c_a-c_b)^\top B\xi\big]
+  =m_{ab}^0-\|B^\top(c_a-c_b)\|_1 .
+  \label{eq:contrast}
+\end{equation}
+Choose each latent coordinate opposite its coefficient's sign. Certify $a$ if this exceeds a uniform error bound on the omitted contrast for every rival $b$. Soundness is conditional; coverage belongs to the query population. Preserve the minimum local validity margin before pooling; distinguish refusal, contradiction, and outside validity.
+
+\section{Constructive realization}
+Map variables, parameters, forcing, derivatives, constraints, history and measurement. Audit independent settings, identifiability, representability and extremes before pruning. Seek $\R=(Z,Q_c,E,G,D,\mathcal P,\Omega,\mathcal B)$: state, control, encoder, evolution, readout, primitives, order and obligations. One maximal map serves many questions; smaller need not be cheaper.
+
+Even $Az=b$ admits $z_{k+1}=z_k+\eta(b-Az_k)$, convergent if $\rho(I-\eta A)<1$. A unit-mass $2\times2$ transport plan with first-row/column marginals $a,b\in[0,1]$ permits an exact coordinate reduction:
+\begin{equation}
+  P(t)=\begin{pmatrix}t&a-t\\b-t&1-a-b+t\end{pmatrix},
+  \qquad \max(0,a+b-1)\le t\le\min(a,b).
+  \label{eq:transport}
+\end{equation}
+Search coordinates, factorizations, lifts, implicit solves and substrates. No fixed catalogue bounds the mathematics. Compare realized responses on the frontier
+\begin{equation}
+  \underset{\R:\,e_Q(\R)\le\eps,\,\mathcal B\ {\rm met}}{\operatorname{Pareto\,min}}
+       (T_{\rm total},M_{\rm peak},E_{\rm energy},C_{\rm verify}).
+  \label{eq:cost}
+\end{equation}
+Charge encoding, intermediate state, host work and readout. SSMM tests adequacy, synthesis constructs the realization, State-Space Programming Methodology (SSPM) executes it. Existence, stability, physical realization and advantage are distinct.
+
+\section{Beyond discrete transformations}
+For smooth autonomous $\dot x=f(x)$, let $h_j=L_f^jh$ ($L_fh=Dh\,f$). The output jet $J_r=(h_0,\ldots,h_r)$ has derivative $\dot J_r=(h_1,\ldots,h_{r+1})$, which descends iff $h_{r+1}$ is constant on the fibers of $J_r$. Equal jets with next-derivative difference $d_0$ give $\Delta h(\tau)=d_0\tau^{r+1}/(r+1)!+o(\tau^{r+1})$. Descent does not ensure well-posed flow or closure under controls.
+
+In periodic Gray--Scott with feed/kill $f_0,k$, means $a=\langle A\rangle$, $b=\langle B\rangle$, $R=\langle AB^2\rangle$ obey $\dot a=f_0(1-a)-R$, $\dot b=R-(f_0+k)b$. Exact rates are not closure: $A=a>0$, $B_j=b+\eta\cos(j\kappa x)$, $0<|\eta|<b$, $j=1,2$ (nonzero periodic mode $\kappa$), have identical one-point distributions but, with $D_B>0$,
+\begin{equation}
+  \dot R_2-\dot R_1=-3aD_B\eta^2\kappa^2 .
+  \label{eq:witness}
+\end{equation}
+The diffusion term $-2aD_B\langle|\nabla B|^2\rangle$ differs; reaction terms match. For known $\dot y=Ly+c+Nq$ ($q=R$ here), integrate a causal approximation:
+$\widehat y_\tau=e^{L\tau}y_0+\int_0^\tau e^{L(\tau-s)}(c+Nq_p(s))\,ds$ \cite{exponential}.
+Exact for exact initial data and $q_p=q$; otherwise bound the remainder. For fixed weights $W$, raw covariance propagates as $W\Sigma W^\top$; higher order can hurt.
+
+\newpage
+\section{Evidence and limits}
+\begin{figure}[!h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/ssmm-v2-evidence.pdf}
+  \caption{Frozen results \cite{evidence}. (a) Linear Vlasov: smallest tested moment prefix for terminal $\operatorname{Im}E_k(H)$ in a single real sector ($k\lambda_D=0.5$, $|b_m|\le\max(m,1)^{-p}$), gap $\le5\%$ of initial maximum field. Absolute terminal tolerance, not through-$H$ closure; damping can lower demand. (b) Eight-frame mean A/B raw MSE ratios to persistence, 30 Gray--Scott trajectories, 2,220 origins, synthetic noise on $R$; invalid forecasts included \cite{well}. (c) Paired local CPU full/compact latency vs realized (post-hoc) affected fraction, 25 rows. (d) Certified arms in a coupled simulator: 48 instances, 3,000 sealed events per arm/instance, zero violations in these draws. Uncertified model predictive control (MPC; 100 scenarios) promised 11.105 MW; 46,386/144,000 grid violations (32.2\%).}
+  \label{fig:evidence}
+\end{figure}
+Gray--Scott degree two had MSE ratio 0.040 clean, 3.19 at 0.1\% noise. Compact execution won 14/16 rows at $\le25\%$ closure, 0/9 above, against equally compiled replay. Separate E2A work parity and broad/cold losses rebut intrinsic speed \cite{e2a,v1}. Refinement gained 0.51 MW over a development compute-budget comparator; a post-hoc fixed set reached 10.580 vs 10.581 MW. Refinement's thermal limit never bound; two no-lease fixed sets certified an infeasible thermal event. MPC lacked margins and staging enclosure.
+
+In 1,600 synthetic shared-factor cases, separate scores, feature boxes and shared factors certified 34, 182, 626 of 693 exact-oracle winners, with no false winners. Across 20 numerical families there were 2,000 scoped (partly repeated) confirmations. At $10^{-4}$ regularization the reduced transport solve passed 30/30 timed repeats of one fixed case; in-house log-Sinkhorn exhausted its budget 30/30; the reduced route was slower at 0.1. One board/host language-model decode matched top-1 (32/32 blocks, 21/21 recurrences in band) but used 3.32 h board time, kept exp on host and failed a per-operation gate. Of 35 map predictions, 12 passed (8 in one run), 11 partial, 12 failed. Across six public-data tasks (170 trajectory IDs), rich present state beat history in four (two contemporaneous); history won in two at one frame, but Rayleigh--B\'enard's gain reversed at eight. Replaying 220 Well cells on another machine with identical inputs/code agreed within tolerance \cite{evidence}.
+
+\paragraph{Conclusion.}
+The contribution integrates established mathematics into formulation, construction, and falsification, not a universal compiler or speed claim. The question tells us what must survive. Mathematics gives us ways to carry it. Evidence tells us which path to keep.
+
+\begin{thebibliography}{9}\footnotesize
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \bibitem{v1} R. Mack, \href{https://github.com/bluetopazz/state-space-programming-research/blob/0dffc5ace0164fefa9e5643675a856c4464a3015/papers/STATE_AWARE_COMPUTING.md}{\emph{State-Aware Computing}}, July 2026 (v1).
+  \bibitem{observability} R. Hermann and A. J. Krener, \href{https://doi.org/10.1109/TAC.1977.1101601}{Nonlinear controllability and observability}, IEEE TAC, 1977.
+  \bibitem{lumping} A. Ovchinnikov et al., \href{https://arxiv.org/abs/2004.11961}{CLUE: exact maximal reduction of kinetic models by constrained lumping of differential equations}, 2020.
+  \bibitem{recovery} C. A. Micchelli and T. J. Rivlin, \href{https://doi.org/10.1007/978-1-4684-2388-4_1}{A survey of optimal recovery}, 1977.
+  \bibitem{acar} U. A. Acar, G. E. Blelloch and R. Harper, \href{https://doi.org/10.1145/1186632.1186634}{Adaptive functional programming}, ACM TOPLAS, 2006.
+  \bibitem{exponential} M. Hochbruck and A. Ostermann, \href{https://doi.org/10.1017/S0962492910000048}{Exponential integrators}, Acta Numerica, 2010.
+  \bibitem{well} R. Ohana et al., \href{https://arxiv.org/abs/2412.00568}{The Well: a large-scale collection of diverse physics simulations}, 2024.
+  \bibitem{e2a} R. Mack, \href{https://github.com/bluetopazz/electrons-to-agents-research/blob/main/CORRECTION.md}{Electrons to Agents: Correction record}, July 2026.
+  \bibitem{evidence} R. Mack, \href{https://github.com/bluetopazz/state-space-programming-research/tree/main/evidence/ssmm-v2}{SSMM v2: public evidence, protocols, aggregates and figure reproduction}, Dec. 2026.
+\end{thebibliography}
+\end{document}
